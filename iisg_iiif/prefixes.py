@@ -5,8 +5,6 @@ from rdflib import Namespace
 
 BASE = "https://iisg.amsterdam/"
 IISGV = Namespace(BASE + "vocab/")
-# Values of iisgv:accessLevel; shared with biblio-etl's MARC 542 $m mapping.
-ACCESS_LEVEL = Namespace(BASE + "vocab/accessLevel/")
 
 SDO = Namespace("https://schema.org/")
 
@@ -19,6 +17,5 @@ UNIVERSAL_VIEWER_PREFIX = "https://access.iisg.amsterdam/universalviewer/#?manif
 
 NAMESPACE_BINDINGS = {
     "iisgv": IISGV,
-    "accessLevel": ACCESS_LEVEL,
     "sdo": SDO,
 }

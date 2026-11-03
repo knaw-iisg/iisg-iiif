@@ -1,5 +1,5 @@
-"""Find the IIIF manifests to harvest, by reading them out of another
-pipeline's N-Triples output rather than harvesting EAD a second time.
+"""Find each record's IIIF manifest, by reading it out of another
+pipeline's N-Triples output rather than harvesting EAD and MARC a second time.
 
 findingaid-etl emits, for every component with a ``manifest``-labeled
 ``<daoloc>``::
@@ -11,7 +11,7 @@ findingaid-etl emits, for every component with a ``manifest``-labeled
 biblio-etl emits the same shape from MARC 856 for digitised catalogue
 items (``<https://iisg.amsterdam/id/item/978601>``). The record IRI is what
 this pipeline attaches its triples to; the part after ``manifest=`` is the
-manifest URL to fetch.
+manifest URL.
 """
 from __future__ import annotations
 
