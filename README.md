@@ -56,6 +56,11 @@ for all ~118k records.
 
 To open a record in a viewer, hand it the `iisgv:iiifManifest` IRI, e.g.
 `https://access.iisg.amsterdam/universalviewer/#?manifest={manifest}`.
+A catalogue item digitised in parts (the volumes of a multi-volume work)
+has one manifest per part; each gets `sdo:position` (1, 2, ...) in the
+order the catalogue lists them, carried over from biblio-etl's MARC 856
+links. Finding-aid records have one manifest each, so theirs get none.
+
 The thumbnail is 200 px wide; the same IIIF Image API URL gives other
 sizes by changing `200,` (e.g. `400,`). For images whose public copy is
 capped (Pictoright, restricted), the image server redirects to the capped

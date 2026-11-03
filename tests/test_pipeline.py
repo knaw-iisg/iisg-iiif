@@ -20,6 +20,7 @@ FINDINGAID_NT = f"""\
 <https://iisg.amsterdam/id/collection/COLL00357> <https://schema.org/contentUrl> <https://example.org/not-a-viewer> .
 """
 BIBLIO_NT = f"""\
+<{VIEWER}{ITEM_HANDLE}> <https://schema.org/position> "2"^^<http://www.w3.org/2001/XMLSchema#integer> .
 <{ITEM}> <https://schema.org/contentUrl> <{VIEWER}{ITEM_HANDLE}> .
 <{ITEM}#x> <https://schema.org/contentUrl> <{VIEWER}https://example.org/manifest.json> .
 """
@@ -28,7 +29,13 @@ BIBLIO_NT = f"""\
 def test_links_are_read_from_findingaid_nt_and_deduplicated(tmp_path):
     nt = tmp_path / "findingaid.nt"
     nt.write_text(FINDINGAID_NT)
-    assert list(iter_manifest_links([nt])) == [ManifestLink(str(RECORD), HANDLE)]
+    assert list(iter_manifest_links([nt])) == [ManifestLink(str(RECORD), HANDLE, None)]
+
+
+def test_link_positions_are_picked_up_wherever_they_are_in_the_file(tmp_path):
+    nt = tmp_path / "biblio.nt"
+    nt.write_text(BIBLIO_NT)  # the position line comes before its link
+    assert ManifestLink(str(ITEM), ITEM_HANDLE, 2) in list(iter_manifest_links([nt]))
 
 
 def test_handle_id():
@@ -62,5 +69,8 @@ def test_cli_end_to_end(tmp_path):
     assert (RECORD, IISGV.iiifManifest, MANIFEST) in g
     assert (ITEM, SDO.thumbnailUrl,
             URIRef("https://access.iisg.amsterdam/iiif/image/N30051001508412/full/200,/0/default.jpg")) in g
-    assert len(g) == 8  # two records x four triples; the non-handle link is skipped
+    assert (URIRef("https://access.iisg.amsterdam/iiif/presentation/N30051001508412/manifest"),
+            SDO.position, Literal(2)) in g
+    assert g.value(MANIFEST, SDO.position) is None  # findingaid-etl gives no order
+    assert len(g) == 9  # two records x four triples, one position; the non-handle link is skipped
     assert not out.with_name("iiif.nt.tmp").exists()

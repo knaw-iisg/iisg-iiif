@@ -42,7 +42,7 @@ def main(argv: list[str] | None = None) -> int:
     tmp_out = args.out.with_name(args.out.name + ".tmp")
     with tmp_out.open("w", encoding="utf-8") as out:
         for link in iter_manifest_links(sources):
-            lines = map_link(link.record, link.manifest_url)
+            lines = map_link(link.record, link.manifest_url, link.position)
             if not lines:
                 stats["not a handle"] += 1
                 print(f"  not an IISG handle, skipped: {link.manifest_url}", file=sys.stderr)
