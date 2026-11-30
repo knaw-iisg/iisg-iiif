@@ -4,12 +4,12 @@ Links IISG's digitised records to their [IIIF](https://iiif.io/) manifest
 and a thumbnail, as schema.org RDF: everything a IIIF viewer (Universal
 Viewer, Mirador, ...) needs to open an item, and a thumbnail to show it
 in a list. It works for the
-[findingaid-etl](https://github.com/knaw-iisg/findingaid-etl) and
+[archive-etl](https://github.com/knaw-iisg/archive-etl) and
 [biblio-etl](https://github.com/knaw-iisg/biblio-etl) records.
 
 Both pipelines already emit each record's manifest, but only wrapped in a
 Universal Viewer link (`sdo:contentUrl <https://access.iisg.amsterdam/universalviewer/#?manifest=https://hdl.handle.net/10622/{id}?locatt=view:manifest>`;
-findingaid-etl from EAD `<daoloc>`, biblio-etl from MARC 856). This
+archive-etl from EAD `<daoloc>`, biblio-etl from MARC 856). This
 pipeline turns that into a plain manifest IRI and a thumbnail, both built
 from the handle's `{id}`. **It makes no requests**: a viewer fetches the
 manifest, and the images, itself when someone opens the item.

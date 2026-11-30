@@ -71,6 +71,6 @@ def test_cli_end_to_end(tmp_path):
             URIRef("https://access.iisg.amsterdam/iiif/image/N30051001508412/full/200,/0/default.jpg")) in g
     assert (URIRef("https://access.iisg.amsterdam/iiif/presentation/N30051001508412/manifest"),
             SDO.position, Literal(2)) in g
-    assert g.value(MANIFEST, SDO.position) is None  # findingaid-etl gives no order
+    assert g.value(MANIFEST, SDO.position) is None  # archive-etl gives no order
     assert len(g) == 9  # two records x four triples, one position; the non-handle link is skipped
     assert not out.with_name("iiif.nt.tmp").exists()

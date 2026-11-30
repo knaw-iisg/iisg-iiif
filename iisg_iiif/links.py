@@ -1,7 +1,7 @@
 """Find each record's IIIF manifest, by reading it out of another
 pipeline's N-Triples output rather than harvesting EAD and MARC a second time.
 
-findingaid-etl emits, for every component with a ``manifest``-labeled
+archive-etl emits, for every component with a ``manifest``-labeled
 ``<daoloc>``::
 
     <https://iisg.amsterdam/id/collection/COLL00357#2>
@@ -36,7 +36,7 @@ _POSITION = re.compile(
 
 
 class ManifestLink(NamedTuple):
-    record: str  # the findingaid-etl or biblio-etl subject IRI
+    record: str  # the archive-etl or biblio-etl subject IRI
     manifest_url: str
     position: int | None = None  # among the record's manifests, when the source gives one
 

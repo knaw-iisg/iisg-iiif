@@ -1,7 +1,7 @@
 [project]
 name = "iisg-iiif"
 version = "0.1.0"
-description = "IISG IIIF manifest and thumbnail links -> schema.org RDF, on the findingaid-etl and biblio-etl records they illustrate"
+description = "IISG IIIF manifest and thumbnail links -> schema.org RDF, on the archive-etl and biblio-etl records they illustrate"
 requires-python = ">=3.10"
 dependencies = [
     "rdflib>=7.0",

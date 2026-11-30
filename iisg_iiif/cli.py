@@ -1,6 +1,6 @@
 """Command-line entry point: ``python -m iisg_iiif.cli``.
 
-Reads manifest links out of findingaid-etl's and biblio-etl's N-Triples
+Reads manifest links out of archive-etl's and biblio-etl's N-Triples
 (``--links-from``) and writes each record's IIIF manifest and thumbnail as
 schema.org N-Triples to ``--out`` (see mapper.py). Makes no requests.
 Output is written to a temporary file and only moved into place once the
@@ -23,7 +23,7 @@ DEFAULT_OUT = THIS_REPO / "data" / "iiif.nt"
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="IISG IIIF manifest links -> schema.org N-Triples")
     parser.add_argument("--links-from", type=Path, action="append", required=True,
-                        help="N-Triples file to read manifest links from (findingaid-etl's "
+                        help="N-Triples file to read manifest links from (archive-etl's "
                              "findingaid.nt, biblio-etl's biblio.nt); repeatable")
     parser.add_argument("--out", type=Path, default=DEFAULT_OUT,
                         help=f"output N-Triples path (default: {DEFAULT_OUT.relative_to(THIS_REPO)})")
