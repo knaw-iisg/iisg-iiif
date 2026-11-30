@@ -11,7 +11,7 @@ SDO = Namespace("https://schema.org/")
 DEFAULT_GRAPH = "https://iisg.amsterdam/graph/iiif"
 
 # What archive-etl and biblio-etl wrap each manifest URL in when they emit
-# sdo:contentUrl (findingaid_etl/component.py's _map_digital_objects,
+# sdo:contentUrl (archive-etl's archive_etl/component.py's _map_digital_objects,
 # biblio_etl/datafields/f856.py).
 UNIVERSAL_VIEWER_PREFIX = "https://access.iisg.amsterdam/universalviewer/#?manifest="
 
